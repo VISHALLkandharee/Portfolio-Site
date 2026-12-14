@@ -1,0 +1,152 @@
+/* Typeset for both the screen and an A4 page. */
+
+.resume {
+  max-width: 50rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.resume a {
+  color: var(--ink);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: color-mix(in srgb, var(--ink) 25%, transparent);
+}
+.resume h1 {
+  --casl: 1;
+  font-size: 2.25rem;
+  line-height: 1.05;
+  color: var(--ink);
+}
+.resume-role {
+  margin-top: 0.4rem;
+  font-size: 1.0625rem;
+  color: var(--ink);
+}
+.resume-contact {
+  margin-top: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.1rem;
+  row-gap: 0.2rem;
+  font-size: 0.875rem;
+}
+.resume section {
+  margin-top: 1.6rem;
+}
+.resume h2 {
+  font-size: 1rem;
+  color: var(--madder);
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 0.3rem;
+  margin-bottom: 0.7rem;
+}
+.resume h3 {
+  font-size: 1rem;
+  color: var(--ink);
+}
+.resume h3 span {
+  font-weight: 400;
+  color: var(--ink-2);
+}
+.resume-entry + .resume-entry {
+  margin-top: 1rem;
+}
+.resume-entry-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  column-gap: 1rem;
+}
+.resume-entry-head p {
+  display: flex;
+  gap: 0.9rem;
+  font-size: 0.875rem;
+}
+.resume ul {
+  margin-top: 0.4rem;
+  padding-left: 1.1rem;
+  list-style: disc;
+}
+.resume li + li {
+  margin-top: 0.2rem;
+}
+.resume li::marker {
+  color: var(--ink-3);
+}
+.resume strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.resume-stack {
+  --mono: 1;
+  font-family: var(--font-mono);
+  margin-top: 0.35rem;
+  font-size: 0.8125rem;
+  color: var(--ink-3);
+}
+.resume-muted {
+  color: var(--ink-3);
+}
+.resume-skills {
+  display: grid;
+  gap: 0.3rem;
+}
+.resume-skills > div {
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  gap: 1rem;
+}
+.resume-skills dt {
+  color: var(--ink);
+  font-weight: 550;
+}
+@media (max-width: 40rem) {
+  .resume-skills > div {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+@page {
+  size: A4;
+  margin: 14mm 15mm;
+}
+
+@media print {
+  :root,
+  :root[data-theme="dark"] {
+    --paper: #ffffff;
+    --paper-2: #f4f5f9;
+    --ink: #17183f;
+    --ink-2: #3a3d5e;
+    --ink-3: #5b5e80;
+    --rule: #dcdfea;
+    --madder: #b3261e;
+    color-scheme: light;
+  }
+  html,
+  body {
+    background: #ffffff;
+  }
+  .wrap {
+    padding: 0;
+    max-width: none;
+  }
+  .resume {
+    max-width: none;
+    font-size: 9.6pt;
+  }
+  .resume h1 {
+    font-size: 22pt;
+  }
+  .resume-entry,
+  .resume section > p {
+    break-inside: avoid;
+  }
+  .resume h2 {
+    break-after: avoid;
+  }
+}

@@ -1,6 +1,20 @@
-.venv/
-__pycache__/
-*.pyc
-.seeio-assets/
-.tmpdata/
-.testing/
+# dependencies
+/node_modules
+
+# next.js
+/.next/
+/out/
+next-env.d.ts
+*.tsbuildinfo
+
+# env files (set these in the Vercel dashboard, never commit them)
+.env
+.env*.local
+
+# vercel
+.vercel
+
+# os / editor
+.DS_Store
+Thumbs.db
+*.log

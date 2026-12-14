@@ -1,0 +1,377 @@
+@import "tailwindcss";
+
+/*
+  Colour comes from ajrak, the block-printed cloth of Sindh: indigo for ink,
+  madder red used sparingly for the things you interact with.
+  Light theme by default, dark follows the system unless the visitor picks one.
+*/
+:root {
+  --paper: #ffffff;
+  --paper-2: #f4f5f9;
+  --ink: #17183f;
+  --ink-2: #45486a;
+  --ink-3: #62658a;
+  --rule: #e2e4ee;
+  --madder: #b3261e;
+  --on-ink: #ffffff;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0e0f26;
+    --paper-2: #16183a;
+    --ink: #ececf6;
+    --ink-2: #babcd8;
+    --ink-3: #9598ba;
+    --rule: #282b55;
+    --madder: #ff8a7e;
+    --on-ink: #0e0f26;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --paper: #0e0f26;
+  --paper-2: #16183a;
+  --ink: #ececf6;
+  --ink-2: #babcd8;
+  --ink-3: #9598ba;
+  --rule: #282b55;
+  --madder: #ff8a7e;
+  --on-ink: #0e0f26;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-rule: var(--rule);
+  --color-madder: var(--madder);
+  --font-sans: var(--font-recursive), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-recursive), ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+/*
+  Recursive is one variable font with a Mono axis and a Casual axis. Setting
+  --mono or --casl on any element switches its text (and its children's)
+  without loading another file.
+*/
+@property --casl {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --mono {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@layer base {
+  * {
+    font-variation-settings: "CASL" var(--casl), "MONO" var(--mono);
+  }
+
+  html {
+    background: var(--paper);
+    color: var(--ink);
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 1.5rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-weight: 650;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--madder);
+    color: var(--paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--madder);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+
+  code,
+  kbd,
+  .mono {
+    --mono: 1;
+    font-family: var(--font-mono);
+  }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+  }
+
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 50;
+    padding: 0.6rem 1rem;
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 6px;
+    text-decoration: none;
+  }
+  .skip-link:focus {
+    top: 1rem;
+  }
+
+  /* Links read as text with a quiet underline; madder marks the one you are on. */
+  .link {
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+    text-decoration-color: color-mix(in srgb, var(--ink) 28%, transparent);
+    transition: text-decoration-color 0.15s ease, color 0.15s ease;
+  }
+  .link:hover {
+    text-decoration-color: var(--madder);
+  }
+
+  .quiet-link {
+    text-decoration: none;
+    color: var(--ink-2);
+    transition: color 0.15s ease;
+  }
+  .quiet-link:hover {
+    color: var(--ink);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.7rem 1.15rem;
+    border-radius: 6px;
+    font-size: 0.9375rem;
+    font-weight: 550;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+  .btn-solid {
+    background: var(--ink);
+    color: var(--on-ink);
+  }
+  .btn-solid:hover {
+    background: color-mix(in srgb, var(--ink) 86%, var(--madder));
+  }
+  .btn-line {
+    border-color: var(--rule);
+    color: var(--ink);
+  }
+  .btn-line:hover {
+    border-color: var(--ink-3);
+  }
+  .btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+
+  /* A real screenshot of a running app, framed by nothing but a hairline. */
+  .shot {
+    display: block;
+    overflow: hidden;
+    border-radius: 10px;
+    border: 1px solid var(--rule);
+    background: var(--paper-2);
+  }
+  .shot img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .host {
+    --mono: 1;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--ink-3);
+    letter-spacing: 0;
+  }
+
+  .stack-list {
+    --mono: 1;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.7;
+    color: var(--ink-2);
+  }
+
+  /* Form */
+  .field {
+    display: grid;
+    gap: 0.4rem;
+  }
+  .field label {
+    font-size: 0.875rem;
+    font-weight: 550;
+    color: var(--ink);
+  }
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    font: inherit;
+    font-size: 1rem;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 0.7rem 0.85rem;
+    transition: border-color 0.15s ease;
+  }
+  .field textarea {
+    min-height: 9.5rem;
+    resize: vertical;
+  }
+  .field input:hover,
+  .field select:hover,
+  .field textarea:hover {
+    border-color: var(--ink-3);
+  }
+  .field input:focus-visible,
+  .field select:focus-visible,
+  .field textarea:focus-visible {
+    outline: 2px solid var(--madder);
+    outline-offset: 0;
+    border-color: transparent;
+  }
+  .field [aria-invalid="true"] {
+    border-color: var(--madder);
+  }
+  .field .error {
+    font-size: 0.875rem;
+    color: var(--madder);
+  }
+
+  /* Long-form writing on the case study pages. */
+  .prose {
+    max-width: 66ch;
+    color: var(--ink-2);
+  }
+  .prose > * + * {
+    margin-top: 1.1em;
+  }
+  .prose h2 {
+    color: var(--ink);
+    font-size: 1.5rem;
+    margin-top: 2.6em;
+  }
+  .prose h3 {
+    color: var(--ink);
+    font-size: 1.125rem;
+    margin-top: 1.9em;
+  }
+  .prose h2 + *,
+  .prose h3 + * {
+    margin-top: 0.6em;
+  }
+  .prose strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .prose ul {
+    padding-left: 1.15em;
+    list-style: disc;
+  }
+  .prose li + li {
+    margin-top: 0.5em;
+  }
+  .prose li::marker {
+    color: var(--ink-3);
+  }
+  .prose a {
+    color: var(--ink);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+    text-decoration-color: color-mix(in srgb, var(--ink) 28%, transparent);
+  }
+  .prose a:hover {
+    text-decoration-color: var(--madder);
+  }
+  .prose code {
+    font-size: 0.875em;
+    color: var(--ink);
+    background: var(--paper-2);
+    border-radius: 4px;
+    padding: 0.1em 0.35em;
+  }
+}
+
+/*
+  The one moment of motion on the site: the headline settles from Recursive's
+  linear letterforms into its casual, hand-lettered ones. Glyph widths are
+  identical on both ends of the axis, so nothing reflows while it happens.
+*/
+@keyframes settle {
+  from {
+    --casl: 0;
+  }
+  to {
+    --casl: 1;
+  }
+}
+
+.headline {
+  --casl: 1;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  line-height: 1.04;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .headline-settle {
+    animation: settle 1.4s cubic-bezier(0.3, 0.1, 0.2, 1) 0.35s both;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
